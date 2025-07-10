@@ -145,7 +145,7 @@ export const getUserSessions = async (userId: string, limit = 10) => {
         .select(`companions:companion_id (*)`)
         .eq('user_id', userId)
         .order('created_at', { ascending: false })
-        .limit(limit)
+        .limit(limit) 
 
     if(error) throw new Error(error.message);
 

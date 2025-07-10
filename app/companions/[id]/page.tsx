@@ -6,11 +6,12 @@ import Image from "next/image";
 import CompanionComponent from "../CompanionComponent";
 
 interface CompanionSessionPageProps {
-    params: { id: string };
+    // params: { id: string };
+    params: Promise<{ id: string}>;
 }
 
 const CompanionSession = async ({ params }: CompanionSessionPageProps) => {
-    const { id } = params;
+    const { id } = await params;
     const companion = await getCompanion(id);
     const user = await currentUser();
 
